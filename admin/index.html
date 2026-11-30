@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin — Le Havre des Cimes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="admin">
+  <header class="hero hero-small">
+    <p class="hero-kicker">Salle du maître de guilde</p>
+    <h1>Le Havre des Cimes</h1>
+  </header>
+
+  <!-- Connexion -->
+  <section id="login" class="band" hidden>
+    <form id="login-form" class="login-form">
+      <h2>Connexion</h2>
+      <label>E-mail<input type="email" name="email" autocomplete="username" required></label>
+      <label>Mot de passe<input type="password" name="password" autocomplete="current-password" required></label>
+      <button type="submit" class="btn btn-primary">Entrer</button>
+      <p id="login-error" class="form-error" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- Tableau de bord -->
+  <div id="dashboard" hidden>
+    <nav class="admin-bar">
+      <a href="../" target="_blank" rel="noopener" class="btn">Voir la page publique</a>
+      <button type="button" id="logout" class="btn">Déconnexion</button>
+    </nav>
+
+    <section class="band pot-band">
+      <div class="pot">
+        <span class="pot-label">Cagnotte</span>
+        <div id="pot-amount" class="pot-amount">&hellip;</div>
+      </div>
+      <div class="pot-actions">
+        <button type="button" class="btn btn-primary" data-delta="-50">Indice acheté (−50 PA)</button>
+        <button type="button" class="btn" data-delta="50">+50 PA</button>
+        <button type="button" class="btn" data-delta="-100">−1 PO</button>
+        <button type="button" class="btn" data-delta="100">+1 PO</button>
+      </div>
+      <form id="pot-set-form" class="pot-set">
+        <label>PO <input type="number" name="po" min="0" step="1" value="10"></label>
+        <label>PA <input type="number" name="pa" min="0" max="99" step="1" value="0"></label>
+        <button type="submit" class="btn">Définir</button>
+        <button type="button" id="pot-reset" class="btn">Réinitialiser à 10 PO</button>
+      </form>
+    </section>
+
+    <section class="band">
+      <div class="section-head">
+        <h2>Screenshots</h2>
+        <div class="editor-tools">
+          <label class="btn btn-primary file-btn">
+            + Nouveau screenshot
+            <input type="file" id="new-screen-input" accept="image/*" multiple>
+          </label>
+        </div>
+      </div>
+      <p class="help">Envoie une image par screenshot (plusieurs d'un coup possible : un screenshot par image). Ouvre ensuite le screenshot pour régler son cadrage de départ, puis ajoute des indices en dézoomant.</p>
+      <div id="admin-gallery" class="gallery gallery-admin"></div>
+    </section>
+
+    <section class="band reset-band">
+      <div>
+        <h2>Réinitialiser l'évènement</h2>
+        <p class="help">Retire tous les « résolu », cache tous les indices (sauf la vignette) et remet chaque image à son cadrage de départ.</p>
+      </div>
+      <div class="editor-tools">
+        <label class="checkbox"><input type="checkbox" id="reset-pot"> Remettre aussi la cagnotte à 10 PO</label>
+        <button type="button" id="reset-event" class="btn btn-danger">Tout réinitialiser</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Outil de cadrage -->
+  <div id="cropper" class="lightbox cropper" hidden>
+    <div class="lightbox-backdrop"></div>
+    <div class="editor-frame cropper-frame" role="dialog" aria-modal="true" aria-labelledby="crop-title">
+      <button type="button" class="lightbox-close" data-crop-close aria-label="Fermer">&times;</button>
+      <h2 id="crop-title" class="crop-title"></h2>
+      <div class="cropper-layout">
+        <div class="crop-stage-wrap">
+          <div id="crop-stage" class="crop-stage" tabindex="0">
+            <img id="crop-img" alt="" draggable="false">
+          </div>
+          <p class="help">Molette : zoomer vers le curseur &middot; Glisser : se déplacer &middot; Flèches du clavier : se déplacer (Maj = plus vite) &middot; + / − : zoom</p>
+        </div>
+        <aside class="crop-panel">
+          <div id="crop-minimap" class="crop-minimap" title="Clique pour centrer le cadrage à cet endroit">
+            <img id="crop-mini-img" alt="" draggable="false">
+            <span id="mini-start" class="mini-rect mini-start"></span>
+            <span id="mini-current" class="mini-rect mini-current"></span>
+          </div>
+          <p class="crop-legend">
+            <span class="key key-current"></span> Cadrage en cours
+            <span class="key key-start"></span> Cadrage de départ
+          </p>
+          <label class="crop-zoom">
+            <span>Zoom <strong id="crop-zoom-value">×1.0</strong></span>
+            <input type="range" id="crop-zoom" min="0" max="1000" step="1">
+          </label>
+          <div class="crop-pad">
+            <button type="button" class="btn btn-small" data-pan="-1,-1" title="Haut gauche">&#8598;</button>
+            <button type="button" class="btn btn-small" data-pan="0,-1" title="Haut">&uarr;</button>
+            <button type="button" class="btn btn-small" data-pan="1,-1" title="Haut droite">&#8599;</button>
+            <button type="button" class="btn btn-small" data-pan="-1,0" title="Gauche">&larr;</button>
+            <button type="button" class="btn btn-small" data-center title="Recentrer">&#9678;</button>
+            <button type="button" class="btn btn-small" data-pan="1,0" title="Droite">&rarr;</button>
+            <button type="button" class="btn btn-small" data-pan="-1,1" title="Bas gauche">&#8601;</button>
+            <button type="button" class="btn btn-small" data-pan="0,1" title="Bas">&darr;</button>
+            <button type="button" class="btn btn-small" data-pan="1,1" title="Bas droite">&#8600;</button>
+          </div>
+          <div class="crop-zoom-buttons">
+            <button type="button" class="btn btn-small" data-zoom="out">− Dézoomer</button>
+            <button type="button" class="btn btn-small" data-zoom="in">+ Zoomer</button>
+          </div>
+          <div id="crop-actions" class="crop-actions"></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Éditeur d'un screenshot -->
+  <div id="editor" class="lightbox" hidden>
+    <div class="lightbox-backdrop" data-close></div>
+    <div class="editor-frame" role="dialog" aria-modal="true">
+      <button type="button" class="lightbox-close" data-close aria-label="Fermer">&times;</button>
+      <div id="editor-content"></div>
+    </div>
+  </div>
+
+  <div id="busy" class="busy" hidden><span>Travail des nains en cours&hellip;</span></div>
+  <div id="toast" class="toast" role="status"></div>
+
+  <script type="module" src="../js/admin.js"></script>
+</body>
+</html>

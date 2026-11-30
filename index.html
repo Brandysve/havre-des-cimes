@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le Havre des Cimes — Chasse aux screenshots</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="hero-kicker">Dun Morogh &middot; Forgefer</p>
+    <h1>Le Havre des Cimes</h1>
+    <p class="hero-sub">Chasse aux screenshots du premier mois</p>
+  </header>
+
+  <section class="pot-band">
+    <div class="pot">
+      <span class="pot-label">Cagnotte de la guilde</span>
+      <div id="pot-amount" class="pot-amount" aria-live="polite">&hellip;</div>
+      <span id="pot-note" class="pot-note"></span>
+    </div>
+  </section>
+
+  <main class="gallery-band">
+    <div id="gallery" class="gallery"></div>
+  </main>
+
+  <!-- Visionneuse -->
+  <div id="lightbox" class="lightbox" hidden>
+    <div class="lightbox-backdrop" data-close></div>
+    <div class="lightbox-frame" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+      <button type="button" class="lightbox-close" data-close aria-label="Fermer">&times;</button>
+      <div class="lightbox-main">
+        <h2 id="lightbox-title" class="lightbox-title"></h2>
+        <img id="lightbox-image" alt="">
+      </div>
+      <aside class="lightbox-side">
+        <h3>Indices</h3>
+        <div id="lightbox-hints" class="hint-list"></div>
+      </aside>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
