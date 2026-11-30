@@ -76,9 +76,7 @@ export function splitMoney(totalPa) {
 
 function coinHTML(kind) {
   const label = kind === 'gold' ? 'PO' : 'PA';
-  // En cas d'échec de chargement, on remplace l'image par une pièce CSS
-  return `<img class="coin coin-${kind}" src="${COIN_ICONS[kind]}" alt="${label}" title="${label}"
-    onerror="this.outerHTML='<span class=&quot;coin coin-css coin-${kind}&quot; title=&quot;${label}&quot;></span>'">`;
+  return `<img class="coin coin-${kind}" src="${COIN_ICONS[kind]}" alt="${label}" title="${label}">`;
 }
 
 /** Affiche un montant façon WoW : "9 [or] 50 [argent]" */

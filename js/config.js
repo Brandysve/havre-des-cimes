@@ -24,12 +24,11 @@ export const RENDER_WIDTH = 1920;
 export const RENDER_HEIGHT = 1080;
 export const MAX_ZOOM = 30;
 
-// Icônes de pièces World of Warcraft (hotlink Wowhead).
-// Si elles ne chargent pas, une pièce dessinée en CSS prend le relais.
-// Tu peux aussi les télécharger dans /assets et mettre './assets/money-gold.png'.
+// Icônes de pièces World of Warcraft (fichiers locaux dans /assets).
+// Chemins résolus depuis ce fichier : fonctionnent aussi bien sur / que sur /admin/.
 export const COIN_ICONS = {
-  gold: 'https://wow.zamimg.com/images/icons/money-gold.png',
-  silver: 'https://wow.zamimg.com/images/icons/money-silver.png',
+  gold: new URL('../assets/money-gold.gif', import.meta.url).href,
+  silver: new URL('../assets/money-silver.gif', import.meta.url).href,
 };
 
 // Polling de secours (ms) si le temps réel décroche

@@ -16,7 +16,7 @@ la vignette et les indices. Chaque cadrage a un **cadrage de départ** mémoris�
 | SDK | `@supabase/supabase-js@2` chargé depuis jsDelivr (CDN) | Pas de `npm install`. |
 | Hébergement | **GitHub Pages** (recommandé) ou Netlify / Cloudflare Pages | Gratuit, sans carte bancaire, site statique. |
 | Polices | Google Fonts : Cinzel Decorative, Cinzel, Crimson Text | Proches du style des titres de WoW (la police officielle Friz Quadrata n'est pas libre). |
-| Icônes pièces | Icônes WoW `money-gold` / `money-silver` (hotlink Wowhead) avec repli CSS | Voir `COIN_ICONS` dans `js/config.js`. |
+| Icônes pièces | Icônes WoW `assets/money-gold.gif` / `assets/money-silver.gif` (13×13, affichées en `pixelated`) | Voir `COIN_ICONS` dans `js/config.js`. |
 
 Limites de l'offre gratuite Supabase à garder en tête : 500 Mo de base, 1 Go de stockage, et le projet
 se met **en pause après ~1 semaine sans activité** (on le réveille en un clic depuis le dashboard).
@@ -31,6 +31,8 @@ havre-des-cimes/
 ├── index.html          # Page publique (cagnotte + galerie + visionneuse)
 ├── admin/
 │   └── index.html      # Espace admin → URL /admin/ (aucun lien depuis la page publique)
+├── assets/
+│   └── money-gold.gif, money-silver.gif   # Icônes de pièces WoW
 ├── css/
 │   └── style.css       # Thème WoW partagé public + admin
 ├── js/
@@ -154,7 +156,6 @@ pavé de flèches, curseur de zoom, et **clic sur la mini-carte** pour centrer l
 
 ## Idées d'améliorations
 
-- Télécharger les icônes de pièces dans `/assets` au lieu du hotlink.
 - Ajouter un titre ou une réponse privée par screenshot (table séparée lisible seulement par l'admin, pour ne pas la divulguer via la RLS).
 - Remplacer l'image source d'un screen en conservant les cadrages (re-rendu de toutes les vues).
 - Glisser-déposer pour réordonner les screenshots.
