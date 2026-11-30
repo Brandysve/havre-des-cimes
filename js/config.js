@@ -5,8 +5,8 @@
 // repose sur les règles RLS définies dans supabase/schema.sql.
 // =============================================================
 
-export const SUPABASE_URL = 'https://VOTRE-PROJET.supabase.co';
-export const SUPABASE_ANON_KEY = 'VOTRE_CLE_ANON_OU_PUBLISHABLE';
+export const SUPABASE_URL = 'https://ivtqmgirbkqggbbjijxe.supabase.co';
+export const SUPABASE_ANON_KEY = 'sb_publishable_irXkDQMdnPx9zdL8FB7TGg_K3KA6joR';
 
 // Buckets Supabase Storage
 export const BUCKET = 'screens';         // PUBLIC : images recadrées vues par les joueurs
