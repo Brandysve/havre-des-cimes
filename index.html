@@ -16,13 +16,12 @@
     <p class="hero-sub">Chasse aux screenshots du premier mois</p>
   </header>
 
-  <section class="pot-band">
-    <div class="pot">
-      <span class="pot-label">Cagnotte de la guilde</span>
-      <div id="pot-amount" class="pot-amount" aria-live="polite">&hellip;</div>
-      <span id="pot-note" class="pot-note"></span>
-    </div>
-  </section>
+  <!-- Cagnotte fixe en haut à droite (reste visible au scroll, cachée quand la visionneuse est ouverte) -->
+  <aside class="pot pot-floating" aria-label="Cagnotte de la guilde">
+    <span class="pot-label">Cagnotte de la guilde</span>
+    <div id="pot-amount" class="pot-amount" aria-live="polite">&hellip;</div>
+    <span id="pot-note" class="pot-note"></span>
+  </aside>
 
   <main class="gallery-band">
     <div id="gallery" class="gallery"></div>

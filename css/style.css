@@ -171,6 +171,39 @@ code { color: var(--gold-light); }
 .pot-note { color: var(--muted); font-style: italic; font-size: 1rem; }
 .pot-note .money { font-size: 1rem; }
 
+/* Page publique : cagnotte fixe en haut à droite, par-dessus la page au scroll.
+   z-index sous la visionneuse (100), et masquée quand celle-ci est ouverte. */
+.pot-floating {
+  position: fixed;
+  top: 3rem;
+  right: 0;
+  z-index: 50;
+  align-items: center;
+  pointer-events: none;
+}
+.pot-floating .pot-label,
+.pot-floating .pot-note { color: var(--parchment); text-shadow: 0 1px 2px #000, 0 0 8px #000; }
+.pot-floating .pot-label { color: #c9b994; }
+.pot-floating .pot-amount {
+  font-size: clamp(1.8rem, 3.6vw, 3.2rem);
+  padding: 0.25rem 2.2rem 0.25rem 1.6rem;
+  border-right: none;
+  border-radius: var(--radius) 0 0 var(--radius);
+  background: rgba(10, 8, 6, 0.88);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.8), 0 6px 22px rgba(0,0,0,0.7);
+}
+.pot-floating .pot-note { font-size: 0.95rem; }
+body.no-scroll .pot-floating { visibility: hidden; }
+
+@media (max-width: 900px) {
+  .pot-floating { top: 0.5rem; }
+  .pot-floating .pot-label { font-size: 0.7rem; letter-spacing: 0.12em; }
+  .pot-floating .pot-amount { font-size: 1.5rem; padding: 0.15rem 1rem 0.15rem 0.8rem; }
+  .pot-floating .pot-note { font-size: 0.8rem; }
+  .hero { padding-top: 7rem; }
+}
+
 /* ---------- Monnaie ---------- */
 
 .money { display: inline-flex; align-items: center; gap: 0.6em; white-space: nowrap; }

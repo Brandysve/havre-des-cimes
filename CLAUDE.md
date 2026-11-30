@@ -152,6 +152,8 @@ pavé de flèches, curseur de zoom, et **clic sur la mini-carte** pour centrer l
   `start_image_path`) et supprimer l'ancienne image si elle n'est plus référencée (jamais `start_image_path` tant qu'il sert).
 - La géométrie du cadrage vit uniquement dans `js/crop.js` : l'aperçu (CSS) et le rendu (canvas) doivent rester identiques.
 - Monnaie : toujours manipuler des **PA entiers** ; l'affichage passe par `moneyHTML()`.
+- Cagnotte publique : `.pot-floating` (fixe en haut à droite, z-index 50 < visionneuse 100, masquée via `body.no-scroll`).
+  L'admin garde le bandeau `.pot-band`.
 - Style : variables CSS en tête de `css/style.css` (`--wow-yellow`, `--gold`, pierres…). Pleine largeur,
   pas de bordures latérales ; seules les bandes ont un padding interne de 12 px.
 - Tout changement de schéma se fait dans `supabase/schema.sql` (et s'exécute à la main dans le SQL Editor).
