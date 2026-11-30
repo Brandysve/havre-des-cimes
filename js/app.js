@@ -124,7 +124,8 @@ document.addEventListener('keydown', (e) => {
 async function refreshAll() {
   try {
     const [pot, list] = await Promise.all([fetchPot(), fetchScreens()]);
-    screens = list;
+    // Sécurité supplémentaire : la RLS filtre déjà les vues cachées pour les anonymes.
+    screens = list.map((s) => ({ ...s, views: s.views.filter((v) => v.visible) }));
     renderPot(pot);
     renderGallery();
     renderLightbox();

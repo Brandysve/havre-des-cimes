@@ -95,6 +95,9 @@ pavé de flèches, curseur de zoom, et **clic sur la mini-carte** pour centrer l
   sinon n'importe qui pourrait créer un compte et devenir admin.
 - Bucket `screens` **public** en lecture (images recadrées), écriture réservée aux connectés. Noms de fichiers en UUID, listing fermé.
 - Bucket `sources` **privé** : les originaux ne sont lisibles que par l'admin connecté (téléchargés via `download()`).
+- La page publique crée un client Supabase **sans session** (`persistSession: false`) : même si l'admin est connecté
+  dans le même navigateur, elle reste anonyme et ne reçoit pas les indices cachés. Seule la page avec
+  `<html data-page="admin">` utilise la session. Elle filtre aussi `visible` côté client, par sécurité.
 - `/admin/` n'est pas lié depuis la page publique et a `noindex`. Ce n'est pas une protection en soi : c'est la connexion qui protège.
 
 ## Temps réel

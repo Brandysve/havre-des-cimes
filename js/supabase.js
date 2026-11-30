@@ -5,7 +5,16 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY, BUCKET, CHANNEL, COIN_ICONS } from './
 export const isConfigured =
   !SUPABASE_URL.includes('VOTRE-PROJET') && !SUPABASE_ANON_KEY.startsWith('VOTRE_');
 
-export const supabase = isConfigured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+/** Page admin (`<html data-page="admin">`) : seule page qui utilise la session de connexion. */
+export const isAdminPage = document.documentElement.dataset.page === 'admin';
+
+// La page publique est TOUJOURS anonyme : elle ignore la session admin enregistrée dans le navigateur
+// (même domaine que /admin/). Sinon, un admin connecté verrait les indices cachés sur la page publique.
+const clientOptions = isAdminPage
+  ? {}
+  : { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } };
+
+export const supabase = isConfigured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY, clientOptions) : null;
 
 // ---------- Données ----------
 
